@@ -1,0 +1,11 @@
+version: "3.8"
+
+services:
+  mysql:
+    image: mysql
+    container_name: slime1017-mysql
+    ports:
+      - 3306:3306
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: slime1017

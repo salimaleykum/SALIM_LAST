@@ -1,0 +1,55 @@
+<div style="min-height: 100vh; background-color: #f0f2f5; padding: 24px;">
+  <div style="max-width: 700px; margin: 0 auto;">
+
+    <button (click)="goBack()"
+            style="margin-bottom: 20px; padding: 8px 16px; background: white; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; color: #555; font-size: 14px;">
+      ← Назад
+    </button>
+
+    <!-- Заголовок -->
+    <div style="background: linear-gradient(135deg, #667eea, #764ba2); border-radius: 16px; padding: 24px; margin-bottom: 20px; color: white;">
+      <h2 style="margin: 0 0 8px; font-size: 22px;">➕ Создать задание</h2>
+      <p style="margin: 0; opacity: 0.8; font-size: 14px;">Заполните информацию о новом задании</p>
+    </div>
+
+    <!-- Форма -->
+    <div style="background: white; border-radius: 16px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); padding: 24px;">
+
+      <div style="margin-bottom: 20px;">
+        <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #333;">Название</label>
+        <input [(ngModel)]="task.title" type="text" placeholder="Введите название задания"
+               style="width: 100%; padding: 12px; border: 1px solid #e0e0e0; border-radius: 8px; font-size: 14px; outline: none; box-sizing: border-box;">
+      </div>
+
+      <div style="margin-bottom: 20px;">
+        <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #333;">Описание</label>
+        <textarea [(ngModel)]="task.description" rows="5" placeholder="Введите описание задания"
+                  style="width: 100%; padding: 12px; border: 1px solid #e0e0e0; border-radius: 8px; font-size: 14px; resize: vertical; outline: none; box-sizing: border-box; font-family: inherit;">
+        </textarea>
+      </div>
+
+      <div style="margin-bottom: 20px;">
+        <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #333;">Дедлайн</label>
+        <input [(ngModel)]="task.deadline" type="datetime-local"
+               style="width: 100%; padding: 12px; border: 1px solid #e0e0e0; border-radius: 8px; font-size: 14px; outline: none; box-sizing: border-box;">
+      </div>
+
+      <div style="margin-bottom: 24px;">
+        <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #333;">ID группы</label>
+        <input [(ngModel)]="task.groupId" type="number" min="1"
+               style="width: 100%; padding: 12px; border: 1px solid #e0e0e0; border-radius: 8px; font-size: 14px; outline: none; box-sizing: border-box;">
+      </div>
+
+      <div *ngIf="errorMessage"
+           style="background: #ffebee; color: #c62828; padding: 12px 16px; border-radius: 8px; margin-bottom: 16px; font-size: 14px;">
+        ⚠️ {{ errorMessage }}
+      </div>
+
+      <button (click)="submit()" [disabled]="submitting"
+              style="width: 100%; padding: 14px; background: linear-gradient(135deg, #667eea, #764ba2); color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 16px; font-weight: 500;">
+        {{ submitting ? 'Создание...' : 'Создать задание' }}
+      </button>
+
+    </div>
+  </div>
+</div>

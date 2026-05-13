@@ -1,0 +1,15 @@
+<div *ngIf="authService.isLoggedIn()"
+     style="display: flex; justify-content: space-between; align-items: center; padding: 12px 24px; background: linear-gradient(135deg, #667eea, #764ba2); color: white; box-shadow: 0 2px 8px rgba(0,0,0,0.2);">
+  <span style="font-size: 18px; font-weight: 600;">📚 LMS — Задания</span>
+  <div style="display: flex; align-items: center; gap: 16px;">
+    <span style="font-size: 14px;">
+      {{ authService.isTutor() ? '👨‍🏫 Преподаватель' : '👨‍🎓 Студент' }} (ID: {{ authService.getStudentId() }})
+    </span>
+    <button (click)="logout()"
+            style="padding: 6px 16px; background: rgba(255,255,255,0.2); color: white; border: 1px solid rgba(255,255,255,0.4); border-radius: 6px; cursor: pointer; font-size: 14px;">
+      Выйти
+    </button>
+  </div>
+</div>
+
+<router-outlet />

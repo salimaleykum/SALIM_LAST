@@ -1,0 +1,62 @@
+<div style="min-height: 100vh; background-color: #f0f2f5; padding: 24px;">
+  <div style="max-width: 900px; margin: 0 auto;">
+
+    <button (click)="goBack()"
+            style="margin-bottom: 20px; padding: 8px 16px; background: white; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; color: #555; font-size: 14px;">
+      ← Назад
+    </button>
+
+    <div style="background: linear-gradient(135deg, #667eea, #764ba2); border-radius: 16px; padding: 24px; margin-bottom: 20px; color: white;">
+      <h2 style="margin: 0 0 8px; font-size: 22px;">📋 Решения по заданию</h2>
+      <p style="margin: 0; opacity: 0.8; font-size: 14px;">Список всех отправленных решений</p>
+    </div>
+
+    <div *ngIf="loading" style="text-align: center; padding: 60px; color: #888;">Загрузка...</div>
+
+    <div *ngIf="!loading && submissions.length > 0"
+         style="background: white; border-radius: 16px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); overflow: hidden;">
+      <table style="width: 100%; border-collapse: collapse;">
+        <thead>
+        <tr style="background: linear-gradient(135deg, #667eea, #764ba2);">
+          <th style="padding: 16px; text-align: left; color: white; font-weight: 500;">ID</th>
+          <th style="padding: 16px; text-align: left; color: white; font-weight: 500;">Студент</th>
+          <th style="padding: 16px; text-align: left; color: white; font-weight: 500;">Ответ</th>
+          <th style="padding: 16px; text-align: left; color: white; font-weight: 500;">Оценка</th>
+          <th style="padding: 16px; text-align: left; color: white; font-weight: 500;">Действие</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr *ngFor="let sub of submissions; let i = index"
+            style="border-bottom: 1px solid #f0f0f0;"
+            [style.background]="i % 2 === 0 ? '#fff' : '#fafafa'">
+          <td style="padding: 16px; color: #888;">{{ sub.id }}</td>
+          <td style="padding: 16px; font-weight: 500;">{{ sub.studentName }}</td>
+          <td style="padding: 16px; color: #555; max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+            {{ sub.answerText ?? '-' }}
+          </td>
+          <td style="padding: 16px;">
+              <span *ngIf="sub.grade != null"
+                    style="font-weight: 700; color: #667eea; font-size: 16px;">{{ sub.grade }}</span>
+            <span *ngIf="sub.grade == null"
+                  style="background: #fff3e0; color: #e65100; padding: 4px 10px; border-radius: 20px; font-size: 12px;">
+                Не проверено
+              </span>
+          </td>
+          <td style="padding: 16px;">
+            <button (click)="openReview(sub.id)"
+                    style="padding: 8px 16px; background: linear-gradient(135deg, #667eea, #764ba2); color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 13px;">
+              Проверить
+            </button>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div *ngIf="!loading && submissions.length === 0"
+         style="text-align: center; padding: 60px; color: #888; background: white; border-radius: 16px;">
+      Решений пока нет.
+    </div>
+
+  </div>
+</div>

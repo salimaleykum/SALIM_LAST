@@ -1,0 +1,78 @@
+<div style="min-height: 100vh; background-color: #f0f2f5; padding: 24px;">
+  <div style="max-width: 1100px; margin: 0 auto;">
+
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+      <h2 style="margin: 0; font-size: 24px; font-weight: 600; color: #1a1a2e;">📋 Мои задания</h2>
+      <button *ngIf="isTutor" (click)="goToCreate()"
+              style="padding: 10px 20px; background: linear-gradient(135deg, #667eea, #764ba2); color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: 500;">
+        + Создать задание
+      </button>
+    </div>
+
+    <div *ngIf="loading" style="text-align: center; padding: 60px; color: #888;">
+      Загрузка...
+    </div>
+
+    <div *ngIf="!loading" style="background: white; border-radius: 16px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); overflow: hidden;">
+      <table style="width: 100%; border-collapse: collapse;">
+        <thead>
+        <tr style="background: linear-gradient(135deg, #667eea, #764ba2);">
+          <th style="padding: 16px; text-align: left; color: white; font-weight: 500;">Название</th>
+          <th style="padding: 16px; text-align: left; color: white; font-weight: 500;">Группа</th>
+          <th style="padding: 16px; text-align: left; color: white; font-weight: 500;">Дедлайн</th>
+          <th style="padding: 16px; text-align: left; color: white; font-weight: 500;">Статус</th>
+          <th style="padding: 16px; text-align: left; color: white; font-weight: 500;">Оценка</th>
+          <th style="padding: 16px; text-align: left; color: white; font-weight: 500;">Действие</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr *ngFor="let task of tasks; let i = index"
+            style="border-bottom: 1px solid #f0f0f0; transition: background 0.2s;"
+            [style.background]="i % 2 === 0 ? '#fff' : '#fafafa'">
+          <td style="padding: 16px; font-weight: 500; color: #1a1a2e;">{{ task.title }}</td>
+          <td style="padding: 16px;">
+            <span style="background: #ede7f6; color: #6a1b9a; padding: 4px 12px; border-radius: 20px; font-size: 13px; font-weight: 500;">
+              Группа {{ task.groupId }}
+            </span>
+          </td>
+          <td style="padding: 16px; color: #555;">{{ task.deadline | date:'dd.MM.yyyy' }}</td>
+          <td style="padding: 16px;">
+            <span [style.background]="
+                task.status === 'Проверено' ? '#e8f5e9' :
+                task.status === 'Отправлено' ? '#e3f2fd' :
+                task.status === 'Просрочено' ? '#ffebee' : '#f5f5f5'"
+                  [style.color]="
+                task.status === 'Проверено' ? '#2e7d32' :
+                task.status === 'Отправлено' ? '#1565c0' :
+                task.status === 'Просрочено' ? '#c62828' : '#555'"
+                  style="padding: 4px 12px; border-radius: 20px; font-size: 13px; font-weight: 500;">
+              {{ task.status ?? 'Не начато' }}
+            </span>
+          </td>
+          <td style="padding: 16px; font-weight: 600; color: #667eea;">{{ task.grade ?? '-' }}</td>
+          <td style="padding: 16px;">
+            <button (click)="openTask(task.id)"
+                    style="margin-right: 8px; padding: 6px 16px; background: #667eea; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 13px;">
+              Открыть
+            </button>
+            <button *ngIf="isStudent && task.status !== 'Проверено' && task.status !== 'Отправлено'"
+                    (click)="submitTask(task.id)"
+                    style="margin-right: 8px; padding: 6px 16px; background: #43a047; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 13px;">
+              Отправить
+            </button>
+            <button *ngIf="isTutor" (click)="reviewSubmission(task.id)"
+                    style="padding: 6px 16px; background: #fb8c00; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 13px;">
+              Проверить
+            </button>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+
+      <div *ngIf="tasks.length === 0" style="text-align: center; padding: 60px; color: #888;">
+        Заданий нет.
+      </div>
+    </div>
+
+  </div>
+</div>

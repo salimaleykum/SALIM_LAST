@@ -1,0 +1,20 @@
+spring:
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 20MB
+  application:
+    name: slime1017
+  mvc:
+    servlet:
+      path: /api
+
+application:
+  version: 1.0
+  data-source:
+    url: jdbc:mysql://localhost:3306/slime1017
+    username: root
+    password: root
+
+cors:
+  allowed-origins: "http://localhost:4200"

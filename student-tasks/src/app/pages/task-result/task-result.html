@@ -1,0 +1,53 @@
+<div style="min-height: 100vh; background-color: #f0f2f5; padding: 24px;">
+  <div style="max-width: 700px; margin: 0 auto;">
+
+    <button (click)="goBack()"
+            style="margin-bottom: 20px; padding: 8px 16px; background: white; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; color: #555; font-size: 14px;">
+      ← Назад к заданиям
+    </button>
+
+    <div *ngIf="loading" style="text-align: center; padding: 60px; color: #888;">
+      Загрузка...
+    </div>
+
+    <div *ngIf="!loading && submission">
+
+      <!-- Заголовок -->
+      <div style="background: linear-gradient(135deg, #667eea, #764ba2); border-radius: 16px; padding: 24px; margin-bottom: 20px; color: white;">
+        <h2 style="margin: 0 0 8px; font-size: 22px;">📊 Результат проверки</h2>
+        <p style="margin: 0; opacity: 0.8; font-size: 14px;">Задание проверено преподавателем</p>
+      </div>
+
+      <!-- Оценка -->
+      <div style="background: white; border-radius: 16px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); padding: 32px; margin-bottom: 20px; text-align: center;">
+        <p style="margin: 0 0 16px; color: #888; font-size: 13px; text-transform: uppercase; letter-spacing: 1px;">Ваша оценка</p>
+        <div style="font-size: 64px; font-weight: 700; color: #667eea; line-height: 1;">
+          {{ submission.grade ?? '—' }}
+        </div>
+        <p style="margin: 8px 0 0; color: #888; font-size: 13px;">из 100</p>
+      </div>
+
+      <!-- Детали -->
+      <div style="background: white; border-radius: 16px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); padding: 24px;">
+        <div style="margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid #f0f0f0;">
+          <span style="font-size: 13px; color: #888; text-transform: uppercase; letter-spacing: 1px;">Комментарий преподавателя</span>
+          <p style="margin: 8px 0 0; color: #333; font-size: 15px; line-height: 1.6; font-style: italic;">
+            {{ submission.comment ?? 'Комментариев нет' }}
+          </p>
+        </div>
+        <div>
+          <span style="font-size: 13px; color: #888; text-transform: uppercase; letter-spacing: 1px;">Дата проверки</span>
+          <p style="margin: 8px 0 0; color: #333; font-weight: 500;">
+            {{ submission.checkedAt ? (submission.checkedAt | date:'dd.MM.yyyy HH:mm') : 'Ещё не проверено' }}
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+    <div *ngIf="!loading && !submission" style="text-align: center; padding: 60px; color: #888;">
+      Результат не найден.
+    </div>
+
+  </div>
+</div>
